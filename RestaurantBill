@@ -1,0 +1,77 @@
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class RestaurantBill extends JFrame implements ActionListener {
+
+    JLabel l1, l2, l3, l4;
+    JTextField t1, t2, t3;
+    JButton b1;
+
+    RestaurantBill() {
+        setTitle("Restaurant Bill");
+        setLayout(new GridLayout(5, 2, 10, 10));
+
+        l1 = new JLabel("Burger (Tk. 150):");
+        l2 = new JLabel("Pizza (Tk. 300):");
+        l3 = new JLabel("Coffee (Tk. 80):");
+        l4 = new JLabel("Enter Quantity:");
+
+        t1 = new JTextField();
+        t2 = new JTextField();
+        t3 = new JTextField();
+
+        b1 = new JButton("Generate Bill");
+        b1.addActionListener(this);
+
+        add(l1);
+        add(t1);
+        add(l2);
+        add(t2);
+        add(l3);
+        add(t3);
+        add(l4);
+        add(new JLabel("Enter quantities above"));
+        add(b1);
+
+        setSize(400, 250);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            int burger = Integer.parseInt(t1.getText());
+            int pizza = Integer.parseInt(t2.getText());
+            int coffee = Integer.parseInt(t3.getText());
+
+            if (burger < 0 || pizza < 0 || coffee < 0) {
+                JOptionPane.showMessageDialog(this,
+                    "Quantity cannot be negative!");
+                return;
+            }
+
+            int total = (burger * 150) + (pizza * 300)
+                      + (coffee * 80);
+
+            JOptionPane.showMessageDialog(this,
+                "----- Restaurant Bill -----\n"
+                + "Burger: Tk. " + (burger * 150) + "\n"
+                + "Pizza: Tk. " + (pizza * 300) + "\n"
+                + "Coffee: Tk. " + (coffee * 80) + "\n"
+                + "----------------------------\n"
+                + "Total Bill: Tk. " + total);
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this,
+                "Please enter valid quantities!");
+        }
+    }
+
+    public static void main(String[] args) {
+        new RestaurantBill();
+    }
+}
+

@@ -1,71 +1,80 @@
-
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.*;
 
-public class Calculator {
+public class Calculator extends JFrame implements ActionListener {
+
+    JTextField t1, t2, t3;
+    JButton b1, b2, b3, b4;
+
+    Calculator() {
+        setTitle("Simple Calculator");
+        setLayout(new GridLayout(5, 2, 10, 10));
+
+        add(new JLabel("First Number:"));
+        t1 = new JTextField();
+        add(t1);
+
+        add(new JLabel("Second Number:"));
+        t2 = new JTextField();
+        add(t2);
+
+        add(new JLabel("Result:"));
+        t3 = new JTextField();
+        t3.setEditable(false);
+        add(t3);
+
+        b1 = new JButton("+");
+        b2 = new JButton("-");
+        b3 = new JButton("*");
+        b4 = new JButton("/");
+
+        add(b1);
+        add(b2);
+        add(b3);
+        add(b4);
+
+        b1.addActionListener(this);
+        b2.addActionListener(this);
+        b3.addActionListener(this);
+        b4.addActionListener(this);
+
+        setSize(350, 250);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            double a = Double.parseDouble(t1.getText());
+            double b = Double.parseDouble(t2.getText());
+            double result = 0;
+
+            if (e.getSource() == b1)
+                result = a + b;
+            else if (e.getSource() == b2)
+                result = a - b;
+            else if (e.getSource() == b3)
+                result = a * b;
+            else if (e.getSource() == b4) {
+                if (b == 0) {
+                    JOptionPane.showMessageDialog(this,
+                        "Cannot divide by zero!");
+                    return;
+                }
+                result = a / b;
+            }
+
+            t3.setText(String.valueOf(result));
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this,
+                "Please enter valid numbers!");
+        }
+    }
+
     public static void main(String[] args) {
-        JFrame f = new JFrame("Simple Calculator");
-
-        JTextField t1 = new JTextField();
-        t1.setBounds(30, 30, 100, 30);
-
-        JTextField t2 = new JTextField();
-        t2.setBounds(150, 30, 100, 30);
-
-        JLabel result = new JLabel("Result: ");
-        result.setBounds(30, 130, 200, 30);
-
-        JButton add = new JButton("+");
-        add.setBounds(30, 80, 50, 30);
-
-        JButton sub = new JButton("-");
-        sub.setBounds(90, 80, 50, 30);
-
-        JButton mul = new JButton("*");
-        mul.setBounds(150, 80, 50, 30);
-
-        JButton div = new JButton("/");
-        div.setBounds(210, 80, 50, 30);
-
-        add.addActionListener(e -> {
-            double a = Double.parseDouble(t1.getText());
-            double b = Double.parseDouble(t2.getText());
-            result.setText("Result: " + (a + b));
-        });
-
-        sub.addActionListener(e -> {
-            double a = Double.parseDouble(t1.getText());
-            double b = Double.parseDouble(t2.getText());
-            result.setText("Result: " + (a - b));
-        });
-
-        mul.addActionListener(e -> {
-            double a = Double.parseDouble(t1.getText());
-            double b = Double.parseDouble(t2.getText());
-            result.setText("Result: " + (a * b));
-        });
-
-        div.addActionListener(e -> {
-            double a = Double.parseDouble(t1.getText());
-            double b = Double.parseDouble(t2.getText());
-
-            if (b != 0)
-                result.setText("Result: " + (a / b));
-            else
-                result.setText("Cannot divide by zero");
-        });
-
-        f.add(t1);
-        f.add(t2);
-        f.add(add);
-        f.add(sub);
-        f.add(mul);
-        f.add(div);
-        f.add(result);
-
-        f.setSize(310, 220);
-        f.setLayout(null);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        f.setVisible(true);
+        new Calculator();
     }
 }
